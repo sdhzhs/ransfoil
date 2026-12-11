@@ -4,17 +4,22 @@ implicit none
 integer i,ioerr
 character(128) ioerrmsg
 real(8) Tni0
-Ui=Vfar*cos(AoA*Pi/180)
-Vi=Vfar*sin(AoA*Pi/180)
+
 if(MatairFlag) then
  ca=1006.43
+ if(ProctrlFlag==COM.and.FstypeFlag==VINPOUT) then
+  Call Calcminpout
+ else
+  rhoi=Po*Ma/(R*Ta)
+ end if
  ka=0.00008*(Ta-273.15)+0.0244
- rhoi=Po*Ma/(R*Ta)
  mui=mu0*(Ta/Ti)**1.5*(Ti+Si)/(Ta+Si)
  Vs=sqrt(gama*R*Ta/Ma)
 else
  Call ReadMat
 end if
+Ui=Vfar*cos(AoA*Pi/180)
+Vi=Vfar*sin(AoA*Pi/180)
 Re=rhoi*Vfar*c/mui
 Mach=Vfar/Vs
 if(TurmodFlag==SA) then
@@ -198,6 +203,17 @@ DO j=1,Jc
   dtd=gc*rho(i,j)*Jg(i,j)**2/((mu(i,j)+mut(i,j))*2*(dk(i,j)**2+da(i,j)**2))
   deltat(i,j)=Co*dtc*dtd/(dtc+dtd)
  end DO
-end DO 
+end DO
 
 end Subroutine Calctimestep_local
+
+Subroutine Calcminpout
+use Aero2DCOM
+implicit none
+real(8) a
+
+a=(Mfi*R/Ma)**2/(2*ca*Po**2)
+Ta=(sqrt(4*a*Ttot+1)-1)/(2*a)
+rhoi=Po*Ma/(R*Ta)
+Vfar=Mfi/rhoi
+end Subroutine Calcminpout

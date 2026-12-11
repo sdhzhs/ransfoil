@@ -471,6 +471,11 @@ wallfunutype=PARVEL
 wallfunktype=LOGLAW
 sstlowre=.false.
 
+if(ProctrlFlag==COM.and.FstypeFlag==VINPOUT) then
+ Mfi=Vfar
+ Ttot=Ta
+end if
+
 end Subroutine ConvertToFlag
 
 Subroutine ReadMat

@@ -124,13 +124,9 @@ DO s=1,maxs
   end if
   if(ProctrlFlag==COM) then
    if(solctrlFlag/=COUP) then
-    if(FstypeFlag==VINPOUT) then
-     rho(:,1:Jc-1)=rho(:,1:Jc-1)+Rap*dP(:,1:Jc-1)*Ma/(R*T(:,1:Jc-1))
-     where(Vn(:,Jc)>0.0) rho(:,Jc)=rho(:,Jc)+Rap*dP(:,Jc)*Ma/(R*T(:,Jc))
-    else 
-     rho=rho+Rap*dP*Ma/(R*T)
-    end if
+    rho=rho+Rap*dP*Ma/(R*T)
    end if
+   if(FstypeFlag==VINPOUT) Call BC_MINPOUT
    Call Densityinterp
   end if
   Call Derivatives(VELX)
@@ -154,12 +150,7 @@ DO s=1,maxs
 #endif
    if(ProctrlFlag==COM) then
     Call StabSol(TEMP)
-    if(FstypeFlag==VINPOUT) then
-     rho(:,1:Jc-1)=(Po+P(:,1:Jc-1))*Ma/(R*T(:,1:Jc-1))
-     where(Vn(:,Jc)>0.0) rho(:,Jc)=(Po+P(:,Jc))*Ma/(R*T(:,Jc))
-    else
-     rho=(Po+P)*Ma/(R*T)
-    end if
+    rho=(Po+P)*Ma/(R*T)
     Call Densityinterp
    end if
    if(TurmodFlag/=INV.and.MatairFlag) then
