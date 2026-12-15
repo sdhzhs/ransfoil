@@ -290,18 +290,10 @@ Call HYPRE_SStructVectorGather(x,ierr)
 Call HYPRE_SStructVectorGetBoxValues(x,part,ilower,iupper,var,F,ierr)
 
 if(isInOut) then
- if(Ib1>1.and.(.not.scalar==DPRES)) then
-  F(1,1:Jc-1)=F(2,1:Jc-1)
-  F(Ic,1:Jc-1)=F(Ic-1,1:Jc-1)
- end if
  if(.not.scalar==DPRES) then
-  DO i=1,Ic
-   if(Vn(i)>0) F(i,Jc)=F(i,Jc-1)
-  end DO
+  Call BC_VINPOUT_S(F,Vn,Ic,Jc,Ib1)
  else
-  DO i=1,Ic
-   if(Vn(i)<0) F(i,Jc)=F(i,Jc-1)
-  end DO
+  Call BC_VINPOUT_P(F,Vn,Ic,Jc)
  end if
 end if
 

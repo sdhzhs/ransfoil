@@ -54,24 +54,9 @@ DO j=1,Jc
   end DO
 end DO
 !$OMP END DO
-
-if(isInOut.and.Is>1) then
- !$OMP WORKSHARE
- U(1,1:Jc-1)=U(2,1:Jc-1)
- U(Ic,1:Jc-1)=U(Ic-1,1:Jc-1)
- V(1,1:Jc-1)=V(2,1:Jc-1)
- V(Ic,1:Jc-1)=V(Ic-1,1:Jc-1)
- !$OMP END WORKSHARE
-end if
 if(isInOut) then
- !$OMP DO
- DO i=1,Ic
-  if(Vna(i,Jc)>0) then
-   U(i,Jc)=U(i,Jc-1)
-   V(i,Jc)=V(i,Jc-1)
-  end if
- end DO
- !$OMP END DO
+ Call BC_VINPOUT_S(U,Vna(:,Jc),Ic,Jc,Is)
+ Call BC_VINPOUT_S(V,Vna(:,Jc),Ic,Jc,Is)
 end if
 !$OMP END PARALLEL
 end Subroutine Velcorrect

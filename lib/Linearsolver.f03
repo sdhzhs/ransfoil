@@ -58,24 +58,10 @@ DO k=1,maxl
   end DO
   !$OMP END DO
   if(isInOut) then
-   if(Is>1.and.(.not.isP)) then
-    !$OMP WORKSHARE
-    F(1,1:Jc-1)=F(2,1:Jc-1)
-    F(Ic,1:Jc-1)=F(Ic-1,1:Jc-1)
-    !$OMP END WORKSHARE
-   end if
    if(.not.isP) then
-    !$OMP DO
-    DO i=1,Ic
-     if(b(i,Jc)>0) F(i,Jc)=F(i,Jc-1)
-    end DO
-    !$OMP END DO
+    Call BC_VINPOUT_S(F,b(:,Jc),Ic,Jc,Ib1)
    else
-    !$OMP DO
-    DO i=1,Ic
-     if(b(i,Jc)<0) F(i,Jc)=F(i,Jc-1)
-    end DO
-    !$OMP END DO
+    Call BC_VINPOUT_P(F,b(:,Jc),Ic,Jc)
    end if
   end if
   !$OMP SINGLE
@@ -221,24 +207,10 @@ DO k=1,maxl
  if(sumrms/normb<err) exit
 end DO
 if(isInOut) then
- if(Ib1>1.and.(.not.isP)) then
-  !$OMP WORKSHARE
-  F(1,1:Jc-1)=F(2,1:Jc-1)
-  F(Ic,1:Jc-1)=F(Ic-1,1:Jc-1)
-  !$OMP END WORKSHARE
- end if
  if(.not.isP) then
-  !$OMP DO
-  DO i=1,Ic
-   if(b(i,Jc)>0) F(i,Jc)=F(i,Jc-1)
-  end DO
-  !$OMP END DO
+  Call BC_VINPOUT_S(F,b(:,Jc),Ic,Jc,Ib1)
  else
-  !$OMP DO
-  DO i=1,Ic
-   if(b(i,Jc)<0) F(i,Jc)=F(i,Jc-1)
-  end DO
-  !$OMP END DO
+  Call BC_VINPOUT_P(F,b(:,Jc),Ic,Jc)
  end if
 end if
 !$OMP END PARALLEL
