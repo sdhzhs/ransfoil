@@ -3,9 +3,11 @@ Input a name of airfoil coordinates file(1D XYZ/CPT):
 Using control points based parametric spline(Y/N)?
 Y
 Select air property(com/incom):
-incom
+com
 Solve Energy equation(Y/N)?
-N
+Y
+Include Viscous Heating(Y/N)?
+Y
 Select turbulence model(inv/lam/sa/ke/sst):
 sst
 Select wall treatment method(wf/lr):
@@ -14,20 +16,26 @@ Select coupling method(SIMPLE/SIMPLEC):
 SIMPLE
 Select discretization scheme(1upwind/2upwind/Quick/tvd):
 2upwind
+Select density interpolation scheme(center/1upwind/2upwind/Quick/tvd):
+2upwind
 Select type of linear solver for convective-diffusion equations(sor/pbicg):
 sor
+Set boundary condition type of tempreture(fixed/flux):
+fixed
 Initialize from a file(Y/N)?
-N
+Y
 Initialize using stagnation values(Y/N)? (or Input a filename for initialization:)
-N
+'naca0012_minpout_cpt/Autosave.dat'
 Input maximum iteration steps:
-4000
+2000
 Input minimum residual of iteration:
-1e-8
+1e-4
 Input relaxation factor of velocity:
 7e-1
 Input relaxation factor of pressure:
 3e-1
+Input relaxation factor of temperature:
+7e-1
 Input relaxation factor of turbulence:
 7e-1
 Input number of grid points on whole airfoil(interpolation based on parametric spline):
@@ -43,23 +51,25 @@ Input layers of uniform near wall mesh:
 Input total number of grid points normal to the airfoil surface:
 85
 Input chord length(m):
-1.0
+0.5334
 Input velocity of free stream(m/s):
-52.05
+136.91
 Input angle of attack(deg):
-4.04
+4
 Input temperature of free stream(K):
-262.04
+267.29
+Input temperature of wall(K):
+273.15
 Input ambient pressure(Pa):
-143730
-Input turbulent viscosity ratio of free stream:
+100000
+Input turbulence intensity of free stream:
 1e-2
 Input turbulent viscosity ratio of free stream:
 10
 Input wall roughness(m):
 0
 Input a directory of export files:
-naca0012_freebc_cpt
+naca0012_minpout_cpt
 Input ratio of far field distance to chord length:
 10
 Set boundary condition type of free stream(allfixed/vinpout):

@@ -1,0 +1,27 @@
+ File name of airfoil coordinates: cases/NACA0012.cpt                                              
+ Using control points based parametric spline? Y       
+ Property: com     
+ Solving energy equation? Y       
+ Including viscous heating? Y       
+ Turbulence model: sst     
+ Wall treatment method: lr      
+ Coupling algorithm: SIMPLE  
+ Spatial discretization scheme: 2upwind 
+ Density interpolation scheme: 2upwind 
+ Initializing from a file? Y       
+ File name for initialization: naca0012_minpout_cpt/Autosave.dat                               
+ Momentum relaxation factor:  0.69999999999999996     
+ Pressure relaxation factor:  0.29999999999999999     
+ Energy relaxation factor:  0.69999999999999996     
+ Turbulence relaxation factor:  0.69999999999999996     
+ ----------------------------------------------
+ The aerodynamic parameters of this airfoil are:
+ Reynolds number:   4397557.4112745365     
+ Mach number:  0.31707068302775659     
+ Angle of attack:   4.0000000000000000     
+ Average Y+:  0.94123129419511531     
+ Lift coefficient:  0.46933758538535436     
+ Drag coefficient:   2.9120462612021803E-003
+ Friction coefficient:   6.2668943210620141E-003
+ Pitching moment coefficient (1/4 chord):   5.5322055683049490E-004
+ Pressure center (unit chord):  0.24902082126730557        0.0000000000000000     

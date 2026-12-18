@@ -8,7 +8,7 @@ SRC_DIR=${SRC_DIR:-.}
 
 ALL_CASES="naca0012_xyz naca001264_cpt GA_W-1_xyz GA_W-1_cpt whitcomb_xyz whitcomb_cpt
 goe495_cpt cylinder_grd cylinder_xyz nasasup5_otype_cpt naca0012_mat_xyz naca0012_far_cpt
-naca0012_freebc_cpt whitcomb_xyz_super naca0012_pseudo_xyz naca001264_pseudo_local_cpt
+naca0012_vinpout_cpt naca0012_minpout_cpt whitcomb_xyz_super naca0012_pseudo_xyz naca001264_pseudo_local_cpt
 libcall"
 
 if [ $# -eq 0 ]; then
