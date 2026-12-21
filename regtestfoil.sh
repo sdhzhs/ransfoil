@@ -49,7 +49,8 @@ runIncomCase cylinder_xyz cylinder.xyz golden
 runIncomCase nasasup5_otype_cpt nasasup5.otype.cpt golden
 runIncomCase naca0012_mat_xyz 0012.mat.xyz golden
 runIncomCase naca0012_far_cpt 0012.farboundist.cpt golden
-runIncomCase naca0012_freebc_cpt 0012.freebc.cpt golden
+runIncomCase naca0012_vinpout_cpt 0012.vinpout.cpt golden
+runComCase naca0012_minpout_cpt 0012.minpout.cpt golden
 runComCase whitcomb_xyz_super whitcomb.xyz.super golden
 runIncomCase naca0012_pseudo_xyz 0012.pseudo.xyz golden
 runIncomCase naca001264_pseudo_local_cpt 001264.pseudo.local.cpt golden
